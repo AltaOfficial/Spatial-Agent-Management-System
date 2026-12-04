@@ -1,0 +1,43 @@
+name: Bug report
+description: Something isn't working
+title: "bug: "
+labels: [bug]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: And what did you expect instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open a building
+        2. Click …
+    validations:
+      required: true
+  - type: dropdown
+    id: deployment
+    attributes:
+      label: How are you running SAMS?
+      options: [Local, Self-hosted, Hosted]
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: SAMS version
+      placeholder: "0.3.0"
+  - type: dropdown
+    id: os
+    attributes:
+      label: OS
+      options: [Windows, macOS, Linux]
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or screenshots
+      render: shell
