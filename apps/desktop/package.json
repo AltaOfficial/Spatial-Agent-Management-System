@@ -1,7 +1,7 @@
 {
   "name": "@sams/desktop",
   "productName": "sams",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "SAMS desktop client",
   "main": "./out/main/index.js",
   "author": "AltaOfficial",
