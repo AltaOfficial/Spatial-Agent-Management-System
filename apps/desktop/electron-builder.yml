@@ -14,7 +14,9 @@ asarUnpack:
 win:
   executableName: sams
 nsis:
-  artifactName: ${name}-${version}-setup.${ext}
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  artifactName: ${productName}-${version}-setup.${ext}
   shortcutName: ${productName}
   uninstallDisplayName: ${productName}
   createDesktopShortcut: always
@@ -31,7 +33,6 @@ dmg:
 linux:
   target:
     - AppImage
-    - snap
     - deb
   maintainer: AltaOfficial
   category: Utility
@@ -42,3 +43,4 @@ publish:
   provider: github
   owner: AltaOfficial
   repo: Spatial-Agent-Management-System
+  releaseType: release
