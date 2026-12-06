@@ -24,7 +24,7 @@ Early scaffold. The pieces exist but are not connected yet.
 | `apps/server/`   | SAMS server. NestJS 11 starter: one `GET /` route that returns "Hello World!" on port 8000. The app does not call it yet.                                                         |
 | `apps/platform/` | Platform API, the central service behind the extension marketplace. NestJS 11 starter (same setup as `apps/server/`) on port 8001.                                                |
 | `apps/web/`      | Website. Next.js 16 + Tailwind starter.                                                                                                                                           |
-| `packages/ui/`   | Storybook workshop (`@sams/ui`) for overlay UI components. Starter stories only.                                                                                                  |
+| `packages/ui/`   | Storybook workshop (`@sams/ui`) for overlay UI components, styled with Tailwind. One component so far: `Button`.                                                                  |
 | `blender/`       | Reserved for 3D source models. Empty.                                                                                                                                             |
 | `docs/`          | The deeper levels of this map. Empty so far.                                                                                                                                      |
 
@@ -47,6 +47,7 @@ From the repo root:
 | `pnpm dev:web`                  | Start the website dev server                                                                    |
 | `pnpm storybook`                | Start Storybook (`@sams/ui`) on port 6006                                                       |
 | `pnpm lint` / `pnpm typecheck`  | Lint / typecheck every package                                                                  |
+| `pnpm test`                     | Run `test` in every package that has one (`@sams/ui`, `@sams/server`, `@sams/platform`)         |
 | `pnpm format`                   | Prettier over the whole repo                                                                    |
 | `pnpm --filter <name> <script>` | Run a script in one package, for example `pnpm --filter @sams/desktop dev`                      |
 
@@ -62,10 +63,11 @@ From `apps/desktop/` (package name `@sams/desktop`, or use `pnpm --filter @sams/
 
 From `packages/ui/` (package name `@sams/ui`, or use `pnpm --filter @sams/ui`):
 
-| Command            | What it does                                   |
-| ------------------ | ---------------------------------------------- |
-| `pnpm storybook`   | Start Storybook on port 6006                   |
-| `pnpm exec vitest` | Run every story as a test in headless Chromium |
+| Command          | What it does                                                     |
+| ---------------- | ---------------------------------------------------------------- |
+| `pnpm storybook` | Start Storybook on port 6006                                     |
+| `pnpm test`      | Run stories and `*.test.tsx` files as tests in headless Chromium |
+| `pnpm typecheck` | Typecheck the package                                            |
 
 From `apps/server/` (package name `@sams/server`, or use `pnpm --filter @sams/server`):
 
@@ -126,7 +128,7 @@ Not decided. This is the current direction from Notion, and the setup is still b
 - **React Three Fiber (R3F)** — a React renderer for three.js. Drei adds helpers such as `Grid` and `OrbitControls`. → [r3f](../docs/app/r3f.md)
 - **Overlay UI** — HTML components positioned on top of the canvas, in `apps/desktop/src/renderer/src/components/`. → [overlay-ui](../docs/app/overlay-ui.md)
 - **Client shell** — planned: navigation between buildings, an inspector panel and a chat panel. Not built yet. → [client-shell](../docs/app/client-shell.md)
-- **Tailwind** — v4 through `@tailwindcss/vite`, loaded in `apps/desktop/src/renderer/src/assets/main.css`. → [tailwind](../docs/app/tailwind.md)
+- **Tailwind** — v4 through `@tailwindcss/vite`, loaded in `apps/desktop/src/renderer/src/assets/main.css` and, for Storybook, in `packages/ui/index.css`. → [tailwind](../docs/app/tailwind.md)
 - **State** — Zustand. Installed, not used yet. → [state](../docs/app/state.md)
 - **Routing** — TanStack Router. Installed, not used yet. → [routing](../docs/app/routing.md)
 - **Packaging** — electron-builder, configured in `apps/desktop/electron-builder.yml`. appId is `com.altaofficial.sams` (permanent once users install the app); publishes to GitHub Releases. → [packaging](../docs/app/packaging.md)
@@ -149,6 +151,6 @@ Not decided. This is the current direction from Notion, and the setup is still b
 ### Tooling — `docs/tooling/`
 
 - **electron-vite** — builds the main, preload and renderer code from `apps/desktop/electron.vite.config.ts`. → [electron-vite](../docs/tooling/electron-vite.md)
-- **Storybook** — `packages/ui/.storybook/` (package `@sams/ui`, run with `pnpm storybook` from the root). A component workshop using `@storybook/react-vite`. The stories in `packages/ui/stories/` are starter examples. Tailwind is not wired into Storybook yet. → [storybook](../docs/tooling/storybook.md)
-- **Vitest** — `packages/ui/vitest.config.ts` runs each story as a test in headless Chromium through Playwright. → [vitest](../docs/tooling/vitest.md)
+- **Storybook** — `packages/ui/.storybook/` (package `@sams/ui`, run with `pnpm storybook` from the root). A component workshop using `@storybook/react-vite`. Components live in `packages/ui/src/components/<name>/` with their stories next to them. Styles use `class-variance-authority` for variants and `cn()` (`clsx` + `tailwind-merge`, in `src/utils/`) to merge a passed `className`. → [storybook](../docs/tooling/storybook.md)
+- **Vitest** — `packages/ui/vitest.config.ts` runs each story, and each `src/**/*.test.tsx` file (rendered with `vitest-browser-react`), as a test in headless Chromium through Playwright. → [vitest](../docs/tooling/vitest.md)
 - **Code style** — ESLint in each package; one Prettier config at the root (`.prettierrc.yaml`): double quotes, semicolons, 100-character lines, trailing commas. → [code-style](../docs/tooling/code-style.md)
